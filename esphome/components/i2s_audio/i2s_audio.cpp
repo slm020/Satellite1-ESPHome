@@ -31,7 +31,7 @@ void I2SAudioBase::dump_i2s_settings() const {
 }
 
 void I2SPortComponent::setup() {
-  static i2s_port_t next_port_num = I2S_NUM_0;
+  static int next_port_num = 0;
 
   if (next_port_num >= I2S_NUM_MAX) {
     ESP_LOGE(TAG, "Too many I2S Audio components!");
@@ -40,7 +40,7 @@ void I2SPortComponent::setup() {
   }
 
   this->port_ = next_port_num;
-  next_port_num = (i2s_port_t) (next_port_num + 1);
+  next_port_num = next_port_num + 1;
 
   ESP_LOGCONFIG(TAG, "Setting up I2S Audio...");
 }

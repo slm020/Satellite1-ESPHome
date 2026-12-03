@@ -5,7 +5,9 @@
 #include "esphome/core/component.h"
 #include "esphome/core/helpers.h"
 #include "esphome/core/defines.h"
+#include <esp_idf_version.h>
 #include <driver/i2s_std.h>
+#include <soc/soc_caps.h>
 
 #include <functional>
 
@@ -125,7 +127,13 @@ class I2SPortComponent : public Component {
   bool try_lock() { return this->lock_.try_lock(); }
   void unlock() { this->lock_.unlock(); }
 
-  i2s_port_t get_port() const { return this->port_; }
+  // ESP-IDF 6 dropped the i2s_port_t type: the port is a plain int there (as in upstream ESPHome 2026.12)
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+  using port_num_t = int;
+#else
+  using port_num_t = i2s_port_t;
+#endif
+  port_num_t get_port() const { return static_cast<port_num_t>(this->port_); }
 
   void set_audio_in(I2SAudioIn *comp_in) { this->audio_in_ = comp_in; }
   void set_audio_out(I2SAudioOut *comp_out) { this->audio_out_ = comp_out; }
@@ -164,7 +172,7 @@ class I2SPortComponent : public Component {
   int din_pin_{I2S_GPIO_UNUSED};
 
   int lrclk_pin_;
-  i2s_port_t port_{};
+  int port_{};
   size_t dma_buffer_length_{240};
   uint8_t dma_buffer_count_{4};
 
