@@ -1,3 +1,4 @@
+#include "esphome/core/version.h"
 #include "satellite1_radar.h"
 #include "esphome/core/application.h"
 #include "esphome/core/log.h"
@@ -130,7 +131,9 @@ void Satellite1Radar::create_common_entities_() {
     });
     this->runtime_tuner_switch_->configure_dynamic("Radar Tuner WebUI", ENTITY_CATEGORY_DIAGNOSTIC, false,
                                                    this->icon_meta_.tune_vertical);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)
     App.register_switch(this->runtime_tuner_switch_.get());
+#endif
     this->runtime_tuner_switch_->publish_state(false);
   }
 }
