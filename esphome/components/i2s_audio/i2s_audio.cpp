@@ -12,7 +12,11 @@ namespace i2s_audio {
 static const char *const TAG = "i2s_audio";
 
 #if defined(USE_ESP_IDF) && (ESP_IDF_VERSION_MAJOR >= 5)
+#ifdef SOC_I2S_NUM
 static const uint8_t I2S_NUM_MAX = SOC_I2S_NUM;  // because IDF 5+ took this away :(
+#else
+static const uint8_t I2S_NUM_MAX = 2;  // ESP-IDF 6 no longer defines SOC_I2S_NUM here; the ESP32-S3 has two I2S ports
+#endif
 #endif
 
 static const size_t DMA_BUFFERS_COUNT = 4;
