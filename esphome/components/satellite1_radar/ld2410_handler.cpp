@@ -1,6 +1,7 @@
 #include "ld2410_handler.h"
 
 #include "esphome/core/application.h"
+#include "esphome/core/version.h"
 #include "esphome/core/hal.h"
 #include "esphome/core/helpers.h"
 #include "esphome/core/log.h"
@@ -36,7 +37,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_presence_binary_sensor_.reset(new Satellite1RadarDynamicBinarySensor());
     this->runtime_presence_binary_sensor_->configure_dynamic("Room Presence", ENTITY_CATEGORY_NONE, false,
                                                              this->device_class_meta_.occupancy);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_binary_sensor(this->runtime_presence_binary_sensor_.get());
+#endif
     this->presence_sensor = this->runtime_presence_binary_sensor_.get();
   }
 
@@ -44,7 +47,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_radar_firmware_text_sensor_.reset(new Satellite1RadarDynamicTextSensor());
     this->runtime_radar_firmware_text_sensor_->configure_dynamic("Radar Firmware", ENTITY_CATEGORY_DIAGNOSTIC, false,
                                                                  this->icon_meta_.chip);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_text_sensor(this->runtime_radar_firmware_text_sensor_.get());
+#endif
     this->version_text_sensor = this->runtime_radar_firmware_text_sensor_.get();
   }
 
@@ -52,7 +57,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_target_state_text_sensor_.reset(new Satellite1RadarDynamicTextSensor());
     this->runtime_target_state_text_sensor_->configure_dynamic("Radar Target", ENTITY_CATEGORY_NONE, false,
                                                                this->icon_meta_.motion_sensor);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_text_sensor(this->runtime_target_state_text_sensor_.get());
+#endif
     this->target_state_text_sensor = this->runtime_target_state_text_sensor_.get();
   }
 
@@ -61,7 +68,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_moving_distance_sensor_->configure_dynamic(
         "Radar Moving Distance", ENTITY_CATEGORY_NONE, false, this->device_class_meta_.distance,
         this->unit_meta_.centimeter, 0, true, sensor::STATE_CLASS_MEASUREMENT, 0);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_sensor(this->runtime_moving_distance_sensor_.get());
+#endif
     this->moving_distance = this->runtime_moving_distance_sensor_.get();
   }
 
@@ -70,7 +79,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_still_distance_sensor_->configure_dynamic(
         "Radar Still Distance", ENTITY_CATEGORY_NONE, false, this->device_class_meta_.distance,
         this->unit_meta_.centimeter, 0, true, sensor::STATE_CLASS_MEASUREMENT, 0);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_sensor(this->runtime_still_distance_sensor_.get());
+#endif
     this->still_distance = this->runtime_still_distance_sensor_.get();
   }
 
@@ -79,7 +90,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_moving_energy_sensor_->configure_dynamic("Radar Moving Energy", ENTITY_CATEGORY_DIAGNOSTIC, true, 0,
                                                            this->unit_meta_.percent, this->icon_meta_.signal, true,
                                                            sensor::STATE_CLASS_MEASUREMENT, 0);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_sensor(this->runtime_moving_energy_sensor_.get());
+#endif
     this->moving_energy = this->runtime_moving_energy_sensor_.get();
   }
 
@@ -88,7 +101,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_still_energy_sensor_->configure_dynamic("Radar Still Energy", ENTITY_CATEGORY_DIAGNOSTIC, true, 0,
                                                           this->unit_meta_.percent, this->icon_meta_.signal, true,
                                                           sensor::STATE_CLASS_MEASUREMENT, 0);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_sensor(this->runtime_still_energy_sensor_.get());
+#endif
     this->still_energy = this->runtime_still_energy_sensor_.get();
   }
 
@@ -97,7 +112,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_detection_distance_sensor_->configure_dynamic(
         "Radar Detection Distance", ENTITY_CATEGORY_DIAGNOSTIC, true, this->device_class_meta_.distance,
         this->unit_meta_.centimeter, 0, true, sensor::STATE_CLASS_MEASUREMENT, 0);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_sensor(this->runtime_detection_distance_sensor_.get());
+#endif
     this->detection_distance = this->runtime_detection_distance_sensor_.get();
   }
 
@@ -106,7 +123,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_light_sensor_->configure_dynamic("Radar Illuminance", ENTITY_CATEGORY_DIAGNOSTIC, true,
                                                    this->device_class_meta_.illuminance, 0, 0, true,
                                                    sensor::STATE_CLASS_MEASUREMENT);
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_sensor(this->runtime_light_sensor_.get());
+#endif
     this->light_sensor = this->runtime_light_sensor_.get();
   }
 
@@ -115,7 +134,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_factory_reset_button_->configure_dynamic("Radar Factory Reset", ENTITY_CATEGORY_DIAGNOSTIC, false,
                                                            this->icon_meta_.factory);
     this->runtime_factory_reset_button_->add_on_press_callback([this]() { this->factory_reset(); });
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_button(this->runtime_factory_reset_button_.get());
+#endif
   }
 
   if (this->runtime_restart_button_ == nullptr) {
@@ -123,7 +144,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_restart_button_->configure_dynamic("Radar Restart", ENTITY_CATEGORY_DIAGNOSTIC, false,
                                                      this->icon_meta_.restart);
     this->runtime_restart_button_->add_on_press_callback([this]() { this->restart(); });
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_button(this->runtime_restart_button_.get());
+#endif
   }
 
   if (this->runtime_query_params_button_ == nullptr) {
@@ -131,7 +154,9 @@ void LD2410Handler::create_and_register_entities() {
     this->runtime_query_params_button_->configure_dynamic("Radar Update Sensors", ENTITY_CATEGORY_DIAGNOSTIC, false,
                                                           this->icon_meta_.database_refresh);
     this->runtime_query_params_button_->add_on_press_callback([this]() { this->query_params(); });
+#if ESPHOME_VERSION_CODE < VERSION_CODE(2026, 12, 0)  // runtime entity creation was removed in ESPHome 2026.12
     App.register_button(this->runtime_query_params_button_.get());
+#endif
   }
 }
 

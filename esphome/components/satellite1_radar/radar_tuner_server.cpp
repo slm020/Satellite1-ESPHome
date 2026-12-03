@@ -1,4 +1,16 @@
 #include "radar_tuner_server.h"
+#include "esphome/core/version.h"
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+// ESP-IDF 6 no longer ships cJSON as a builtin component: the radar tuner web UI is disabled on ESPHome 2026.12.
+namespace esphome {
+namespace satellite1_radar {
+void RadarTunerServer::start() {}
+void RadarTunerServer::stop() {}
+void RadarTunerServer::update_target(int, float, float) {}
+void RadarTunerServer::clear_registrations() {}
+}  // namespace satellite1_radar
+}  // namespace esphome
+#else
 #include "esphome/core/application.h"
 #include "esphome/core/log.h"
 #include "esphome/core/preferences.h"
@@ -561,3 +573,5 @@ void RadarTunerServer::stop() {
 
 }  // namespace satellite1_radar
 }  // namespace esphome
+
+#endif
